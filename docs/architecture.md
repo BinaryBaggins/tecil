@@ -41,3 +41,29 @@ execution until the host can enforce the permissions it offers.
 
 Use the [prototype checks](roadmap.md) to assess platform behaviour and
 document fidelity before committing to a runtime or persistent format.
+
+## Architectural reference: Phoenix Code and live preview
+
+[Phoenix Code Desktop](https://github.com/phcode-dev/phoenix-desktop) separates
+its Tauri shell from the web editor. Its [Live Preview](https://docs.phcode.dev/app-links/live-preview-settings/)
+shows how an editor can provide immediate visual feedback. For Tecil, explore
+a separate, read-only audience window for live writing sessions.
+
+A writer selects a scene and starts sharing. Streaming software captures
+the audience window directly, so the writer can rearrange the editor without
+recropping the stream. Give readers independent typography, line width and
+scrolling that keeps the current paragraph in view.
+
+Proposed boundaries for a prototype:
+
+- Send only the selected scene's public text and allowed formatting to the
+  window. Exclude notes, comments, file paths, diagnostics and editor controls.
+- Pin sharing to the scene ID. Opening another chapter or research note must
+  never switch the audience to it. Require explicit action to change scenes.
+- Provide a quick blank-screen control. Start blank and return to blank when
+  sharing stops, the scene disappears or the project closes.
+
+Test with synthetic text. Capture the audience window, type into the shared
+scene, then open a private outline and resize the editor. Verify the stream
+shows live prose at the chosen size, never displays the outline and clears
+immediately when sharing stops. Check window capture on each target OS.

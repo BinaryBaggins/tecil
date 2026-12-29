@@ -1,5 +1,20 @@
 # Working on Tecil
 
+## Third-party code and licensing
+
+- For research, consult only the relevant section of [reference projects](docs/references.md).
+  Prefer public documentation and observable behaviour. Record requirements
+  and acceptance tests in your own words, using synthetic examples.
+- Implement from Tecil's specifications in a fresh session if research involved
+  reading reference source. Keep external implementations out of that session.
+- Do not copy, translate, port or closely reproduce third-party code, tests
+  or assets without maintainer approval and verified permission.
+- Before adding a dependency, check its licence and distribution obligations
+  against potential proprietary and commercial releases. Flag uncertainty
+  for maintainer review before proceeding with the affected work.
+
+## Workflow
+
 Keep each session focused on one reviewable change. Use one agent by default.
 Start with the task, its acceptance criteria and the relevant files. Follow
 references as needed instead of scanning the entire repository.
